@@ -52,61 +52,50 @@ function round(playerSelection, computerSelection) {
 // this function plays a single round and returns the result as a string
 //containing one of the following : loss, draw or win
 
-function playRound() {
-  let playerSelection = 
-  prompt("Play with computer: Rock, Paper or Scissor? (5 rounds)");
+function playRound(playerSelection) {
   
   let computerSelection = getComputerChoice();
 
   let roundResult = round(playerSelection, computerSelection);
 
-  if (roundResult.includes(youLose)) {return "loss"}
+  if (roundResult.includes(youLose)) {return "lost"}
   else if (roundResult.includes(tie)) {return "draw"}
-  else if (roundResult.includes(youWin)) {return "win"}
+  else if (roundResult.includes(youWin)) {return "won"}
   else {return "playRound function is not working properly"}
 }
 
 // 5 rounds are played and each are stored in a variable
 // after all of them are played game results are shown
 // game scores are given and match result is shown
+let roundsPlayed = 0;
+let roundsLost = 0;
+let roundsWon = 0;
+const h3 = document.querySelector('h3');
+const rpsButtonsContainer = document.querySelector('.buttons');
+const ul = document.querySelector('ul')
+rpsButtonsContainer.addEventListener('click', (e) => {
+  roundsPlayed++ 
+  const buttonId = e.target.id;
+  const roundResult = playRound(buttonId);
+  const li = document.createElement('li');
+  if (roundResult == 'draw') {
+    li.textContent = "this round is a draw";
+  }
+  else {
+    if (roundResult == 'won') roundsWon++;
+    if (roundResult == 'lost') roundsLost++;
+    li.textContent = `You ${roundResult} this round`;
+  }
+  ul.appendChild(li)
+  if (roundsPlayed >= 5) {
+    rpsButtonsContainer.parentNode.removeChild(rpsButtonsContainer);
+    let matchResult = ''
+    if (roundsLost > roundsWon) matchResult = 'lost'
+    else if (roundsLost < roundsWon) matchResult = 'won'
+    else matchResult = 'draw'
 
-function playGame() {
-  
-  let wins = 0;
-  let loses = 0;
-  let round1 = playRound();
-  let round2 = playRound();
-  let round3 = playRound();
-  let round4 = playRound();
-  let round5 = playRound();
-  
-  alert("Game results: " + " " + round1 + ", " + round2 + 
-        ", " + round3 + ", " + round4 + " and " + round5)
+    if (matchResult == 'draw') h3.textContent = "It's a draw"
+    else h3.textContent = `You ${matchResult}`
+  }
+})
 
-  if (round1 === "win") {wins = wins + 1;}
-  else if (round1 === "loss") {loses = loses +1;}
-  else {}
-
-  if (round2 === "win") {wins = wins + 1;}
-  else if (round2 === "loss") {loses = loses +1;}
-  else {}
-
-  if (round3 === "win") {wins = wins + 1;}
-  else if (round3 === "loss") {loses = loses +1;}
-  else {}
-
-  if (round4 === "win") {wins = wins + 1;}
-  else if (round4 === "loss") {loses = loses +1;}
-  else {}
-
-  if (round5 === "win") {wins = wins + 1;}
-  else if (round5 === "loss") {loses = loses +1;}
-  else {}
-
-  if (wins > loses) {return "You won the game! congrats"}
-  else if (loses > wins) {return "You lost! better luck next time"}
-  else {return "It's a draw!"}
-  
-}
-
-alert(playGame());
